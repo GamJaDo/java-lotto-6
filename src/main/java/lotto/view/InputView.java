@@ -31,9 +31,9 @@ public class InputView {
         return new WinningNumbers(winningNumbers);
     }
 
-    public BonusNumber readBonusNumber() {
+    public BonusNumber readBonusNumber(WinningNumbers winningNumbers) {
         System.out.println("\n보너스 번호를 입력해 주세요.");
         String bonusNumber = Console.readLine();
-        return new BonusNumber(bonusNumber);
+        return new BonusNumber(bonusNumber, winningNumbers);
     }
 }

@@ -21,7 +21,7 @@ public class LottoController {
         outputView.printLottos(lottos);
 
         WinningNumbers winningNumbers = readWinningNumbersTry();
-        BonusNumber bonusNumber = readBonusNumberTry();
+        BonusNumber bonusNumber = readBonusNumberTry(winningNumbers);
 
         WinningStatistics winningStatistics = outputView.printWinningStatistics(lottos, winningNumbers,
             bonusNumber);
@@ -58,10 +58,10 @@ public class LottoController {
         }
     }
 
-    private BonusNumber readBonusNumberTry() {
+    private BonusNumber readBonusNumberTry(WinningNumbers winningNumbers) {
         while (true) {
             try {
-                return inputView.readBonusNumber();
+                return inputView.readBonusNumber(winningNumbers);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
