@@ -5,6 +5,7 @@ import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoPurchase;
 import lotto.domain.WinningNumbers;
+import lotto.domain.WinningStatistics;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -22,7 +23,9 @@ public class LottoController {
         WinningNumbers winningNumbers = readWinningNumbersTry();
         BonusNumber bonusNumber = readBonusNumberTry();
 
-        outputView.printWinningStatistics(lottos, winningNumbers, bonusNumber);
+        WinningStatistics winningStatistics = outputView.printWinningStatistics(lottos, winningNumbers,
+            bonusNumber);
+        outputView.printRateOfReturn(lottoPurchase, winningStatistics);
     }
 
     private LottoPurchase readLottoPurchaseTyr() {
