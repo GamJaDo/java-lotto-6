@@ -1,7 +1,9 @@
 package lotto.domain;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class WinningNumbers {
 
@@ -27,6 +29,7 @@ public class WinningNumbers {
             numbers.add(Integer.parseInt(number));
         }
         validateCount(numbers);
+        validateDuplication(numbers);
         return numbers;
     }
 
@@ -45,6 +48,13 @@ public class WinningNumbers {
     private void validateCount(List<Integer> numbers) {
         if (!(numbers.size() == 6)) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6자리를 입력해야 합니다.");
+        }
+    }
+
+    private void validateDuplication(List<Integer> numbers) {
+        Set<Integer> setNumbers = new HashSet<>(numbers);
+        if (numbers.size() != setNumbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복된 숫자를 넣을 수 없습니다.");
         }
     }
 
