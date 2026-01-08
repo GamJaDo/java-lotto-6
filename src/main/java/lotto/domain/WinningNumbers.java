@@ -7,12 +7,20 @@ public class WinningNumbers {
     private List<Integer> numbers;
 
     public WinningNumbers(String winningNumbers) {
-        validateHasComma(winningNumbers);
+        validateCommaSeparatedNumbers(winningNumbers);
     }
 
-    private void validateHasComma(String winningNumbers) {
-        if (!winningNumbers.contains(",")) {
-            throw new IllegalArgumentException("[ERROR] 구분자 콤마(,)가 존재하지 않습니다.");
+    private void validateCommaSeparatedNumbers(String winningNumbers) {
+        String[] splitNumbers = winningNumbers.split(",");
+
+        if (splitNumbers.length < 2) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 콤마(,)로 구분되어야 합니다.");
+        }
+
+        for (String number : splitNumbers) {
+            if (!number.matches("\\d+")) {
+                throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력해야 합니다.");
+            }
         }
     }
 }
