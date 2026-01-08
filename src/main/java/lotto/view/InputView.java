@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoPurchase;
+import lotto.domain.WinningNumbers;
 
 public class InputView {
 
@@ -21,5 +22,10 @@ public class InputView {
             lottos.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
         }
         return lottos;
+    }
+
+    public WinningNumbers readWinningNumbers() {
+        String winningNumbers = Console.readLine();
+        return new WinningNumbers(winningNumbers);
     }
 }

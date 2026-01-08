@@ -3,6 +3,7 @@ package lotto.controller;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoPurchase;
+import lotto.domain.WinningNumbers;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -16,6 +17,8 @@ public class LottoController {
         List<Lotto> lottos = readLottosTry(lottoPurchase);
 
         outputView.printLottos(lottos);
+
+        WinningNumbers winningNumbers = readWinningNumbersTry();
     }
 
     private LottoPurchase readLottoPurchaseTyr() {
@@ -32,6 +35,16 @@ public class LottoController {
         while (true) {
             try {
                 return inputView.readLottos(lottoPurchase);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private WinningNumbers readWinningNumbersTry() {
+        while (true) {
+            try {
+                return inputView.readWinningNumbers();
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
