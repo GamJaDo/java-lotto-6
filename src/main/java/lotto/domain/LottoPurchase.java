@@ -21,4 +21,12 @@ public class LottoPurchase {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 입력해야 합니다.");
         }
     }
+
+    public int getAmount() {
+        return amount;
+    }
+
+    public int getLottoCount() {
+        return this.amount / 1000;
+    }
 }
