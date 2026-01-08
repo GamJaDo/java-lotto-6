@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 import lotto.domain.LottoPurchase;
 import lotto.domain.WinningNumbers;
@@ -28,5 +29,11 @@ public class InputView {
         System.out.println("\n당첨 번호를 입력해 주세요.");
         String winningNumbers = Console.readLine();
         return new WinningNumbers(winningNumbers);
+    }
+
+    public BonusNumber readBonusNumber() {
+        System.out.println("\n보너스 번호를 입력해 주세요.");
+        String bonusNumber = Console.readLine();
+        return new BonusNumber(bonusNumber);
     }
 }
