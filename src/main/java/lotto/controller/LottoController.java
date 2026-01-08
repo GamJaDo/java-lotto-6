@@ -4,14 +4,18 @@ import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoPurchase;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class LottoController {
 
     private final InputView inputView = new InputView();
+    private final OutputView outputView = new OutputView();
 
     public void run() {
         LottoPurchase lottoPurchase = readLottoPurchaseTyr();
         List<Lotto> lottos = readLottosTry(lottoPurchase);
+
+        outputView.printLottos(lottos);
     }
 
     private LottoPurchase readLottoPurchaseTyr() {
