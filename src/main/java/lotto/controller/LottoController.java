@@ -19,6 +19,7 @@ public class LottoController {
         outputView.printLottos(lottos);
 
         WinningNumbers winningNumbers = readWinningNumbersTry();
+        System.out.println(winningNumbers.getNumbers());
     }
 
     private LottoPurchase readLottoPurchaseTyr() {
