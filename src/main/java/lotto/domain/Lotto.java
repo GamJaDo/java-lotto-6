@@ -23,4 +23,8 @@ public class Lotto {
             "[" + this.numbers.stream().sorted().map(String::valueOf).collect(Collectors.joining(", "))
                 + "]");
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }

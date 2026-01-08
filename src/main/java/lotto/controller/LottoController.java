@@ -21,6 +21,8 @@ public class LottoController {
 
         WinningNumbers winningNumbers = readWinningNumbersTry();
         BonusNumber bonusNumber = readBonusNumberTry();
+
+        outputView.printWinningStatistics(lottos, winningNumbers, bonusNumber);
     }
 
     private LottoPurchase readLottoPurchaseTyr() {
